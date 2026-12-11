@@ -1,6 +1,6 @@
-import { Edges, Line, RoundedBox, useTexture } from '@react-three/drei'
+import { Edges, Line, RoundedBox } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { PaintedBox, PartLabel } from './SceneKit.jsx'
 
@@ -241,14 +241,6 @@ function Seat({ x, z, opacity }) {
 }
 
 function GuyFieriDriver({ opacity = 1 }) {
-  const faceTextureSource = useTexture('/assets/guy-fieri-face.png')
-  const faceTexture = useMemo(() => {
-    const texture = faceTextureSource.clone()
-    texture.colorSpace = THREE.SRGBColorSpace
-    texture.needsUpdate = true
-    return texture
-  }, [faceTextureSource])
-  useEffect(() => () => faceTexture.dispose(), [faceTexture])
   const materialProps = {
     roughness: .78,
     transparent: opacity < 1,
@@ -327,12 +319,6 @@ function GuyFieriDriver({ opacity = 1 }) {
           <meshStandardMaterial color={hair} {...materialProps} />
         </mesh>
       ))}
-
-      <mesh position={[-.57, 1.3, -.098]} rotation={[0, Math.PI, 0]} renderOrder={5}>
-        <planeGeometry args={[.46, .46]} />
-        <meshBasicMaterial map={faceTexture} transparent opacity={opacity} alphaTest={.08}
-          depthWrite={opacity > .55} toneMapped={false} />
-      </mesh>
 
       {[-.645, -.495].map((x) => (
         <RoundedPiece key={x} size={[.13, .075, .026]} position={[x, 1.29, -.06]}
